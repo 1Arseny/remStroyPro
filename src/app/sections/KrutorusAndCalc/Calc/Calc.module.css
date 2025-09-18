@@ -1,12 +1,12 @@
 .calcSection{
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
+    position: absolute;
+    z-index: 7;
+    max-width: 450px;
+    min-width: 320px;
+    margin: auto auto;
     display: flex;
     flex-direction: column;
-    height: auto;
-    min-height: 600px;
-    max-height: 725px;
+    height: 700px;
     gap: 30px;
     border-radius: 50px;
     border: none;
@@ -19,14 +19,14 @@
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    /* height: 100%; */
+    height: 100%;
     width: 100%;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     animation: slideUp 0.4s ease;
     z-index: 2;
     border-radius: 50px;
     border: none;
-    min-height: fit-content;
+    margin: auto auto;
 }
 
 .calc::before {
@@ -38,6 +38,7 @@
     right: 0;
     bottom: 0;
     background-image: url("/krutorusTopBg.webp");
+    opacity: 0.8;
     transform: scale(-1, 1);
     background-size: cover;
     background-repeat: no-repeat;
@@ -94,11 +95,17 @@
     color: white;
     font-size: 26px;
     padding: 10px 20px;
-    background-color: #2422234D;
+    background-color: #F4871A;
     text-align: center;
     margin-bottom: 10px;
     font-weight: 600;
     margin-top: 0;
+}
+
+@media (max-width: 1320px) {
+    .title{
+        background-color: #2422234D;
+    }
 }
 
 .title1 {
@@ -597,42 +604,80 @@
     max-width: 400px;
 }
 
+/*.green {*/
+/*    background-color: #7D9A6AB0;*/
+/*    border-radius: 15px;*/
+/*    padding: 10px 12px;*/
+/*    width: 100%;*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);*/
+/*    border: none;*/
+/*    min-height: 45px;*/
+/*}*/
+
+/*.green label {*/
+/*    color: #FFFFFFAB;*/
+/*    font-size: 16px;*/
+/*    font-weight: 400;*/
+/*    flex-shrink: 0;*/
+/*    width: 35%;*/
+/*}*/
+/*.editableInput {*/
+/*    background-color: transparent;*/
+/*    border: none;*/
+/*    color: white;*/
+/*    font-size: 16px;*/
+/*    width: 60%;*/
+/*    text-align: right;*/
+/*    outline: none;*/
+/*    padding: 5px;*/
+/*}*/
+
+/*.editableInput::placeholder {*/
+/*    color: rgba(255, 255, 255, 0.67);*/
+/*    opacity: 1;*/
+/*    font-weight: 400;*/
+/*}*/
+
 .green {
-    background-color: #7D9A6AB0;
-    border-radius: 15px;
-    padding: 10px 12px;
-    width: 100%;
     display: flex;
+    user-select: none;
+    text-align: center;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-    border: none;
-    min-height: 45px;
+    border: 2px solid #F4871A;
+    background: #6C6B6C75;
+    border-radius: 20px;
+    padding: 10px 40px;
+    height: 48px;
 }
-
-.green label {
-    color: #FFFFFFAB;
-    font-size: 16px;
-    font-weight: 400;
-    flex-shrink: 0;
-    width: 35%;
+.formLabel{
+    color: white;
 }
 .editableInput {
-    background-color: transparent;
+    background: transparent;
+    text-align: center;
     border: none;
-    color: white;
-    font-size: 16px;
-    width: 60%;
-    text-align: right;
+    color: white; /* вводимые цифры */
     outline: none;
-    padding: 5px;
+    user-select: text;
+    font-size: 16px;
+    width: 100%;
+}
+.editableInput::placeholder {
+    color: #FFFFFFAB; /* placeholder */
+    opacity: 1;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
 }
 
-.editableInput::placeholder {
-    color: rgba(255, 255, 255, 0.67);
-    opacity: 1;
-    font-weight: 400;
+select.editableInput label option:hover {
+    background: #F4871A;
 }
+
 .submitButton {
     padding: 12px 15px;
     width: 100%;
@@ -734,6 +779,7 @@
 @media (min-width: 768px) {
     .calc {
         padding: 0 30px;
+        border-radius: 30px;
     }
 
     .stepContent, .stepContent4 {
@@ -743,6 +789,9 @@
     .title {
         font-size: 32px;
         padding: 10px 30px;
+        background-color: #2422234D;
+        width: 90%;
+        align-self: center;
     }
 
     .title1 {
@@ -807,6 +856,7 @@
     .center4 {
         padding: 40px 0;
     }
+
 }
 
 @media (min-width: 1024px) {
@@ -821,7 +871,7 @@
     .stepContent, .stepContent4 {
         min-height: 600px;
         min-width: 350px;
-        
+
     }
 
     .title {
@@ -906,37 +956,17 @@
     }
 }
 
-@media (max-height: 700px) {
-    /* .calcSection {
-        height: auto;
-        min-height: 100vh;
-    }
-
-    .calc {
-        min-height: 100vh;
-    }
-
-    .stepContent, .stepContent4 {
-        min-height: 100vh;
-    } */
-
-    .center, .center1 {
-        margin-top: 0;
-        justify-content: flex-start;
-    }
-
-    /* .footer {
-        margin-top: auto;
-    } */
-}
 
 @media (max-width: 480px) {
     .calcSection {
         border-radius: 30px;
+        width: 100%;
     }
 
     .calc {
         border-radius: 30px;
+        width: 90%;
+        align-items: center;
     }
 
     .calc::before, .calc::after {
@@ -1028,7 +1058,14 @@
     }
 }
 
-@media (max-width: 360px) {
+/*@media (max-width: 430px) {*/
+/*    .calc{*/
+/*        width: 80%;*/
+/*    }*/
+/*}*/
+
+@media (max-width: 380px) {
+
     .title {
         font-size: 22px;
     }
@@ -1079,16 +1116,11 @@
         font-size: 13px;
     }
 }
-@media (max-width: 768px) {
-    .calcSection {
-        max-width: 100%;
-        padding: 10px;
-    }
-
-    .calc {
-        border-radius: 30px;
-    }
-}
+/*@media (max-width: 360px) {*/
+/*    .calc{*/
+/*        width: 75%;*/
+/*    }*/
+/*}*/
 .iconWrapper {
   position: relative;
   cursor: pointer;
@@ -1134,14 +1166,4 @@
   position: relative;
   display: inline-block;
   margin: 0 auto;
-}
-.timer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('/noise-texture.png');
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  z-index: 1;
 }
