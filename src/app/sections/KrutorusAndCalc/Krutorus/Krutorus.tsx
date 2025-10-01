@@ -107,7 +107,7 @@ function Krutorus() {
             </div>
 
             <div id="discount" className={styles.discountSection}>
-                <p className={styles.calculation}>Скидка 15% на расчёт</p>
+                <p className={styles.calculation}>Скидка 15% на первую смету</p>
                 <p className={styles.calculationDesc}>
                     Для клиентов с нашего сайта. Заполните заявку ниже и мы обсудим
                     всё в течение 15мин после отправки

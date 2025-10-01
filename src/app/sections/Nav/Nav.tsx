@@ -74,7 +74,7 @@ function Nav({activeSection}: { activeSection: string }) {
                         </p>
                     </div>
                     <button className={styles.discount} onClick={() => scrollToSection('discount')}>
-                        Получить расчёт со скидкой -15%
+                        Получить смету со скидкой -15%
                     </button>
                     <div className={styles.withSvg}>
                         <Image src={phone} alt={'телефон'} width={27} height={27}/>
